@@ -9,9 +9,10 @@ import Login from './pages/Login/Login'
 import Feedback from './pages/Feedback/Feedback'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import { API_URL } from './config'
 
 const App = () => {
-  const url = "http://localhost:4000"
+  const url = API_URL
   const navigate = useNavigate();
 
   useEffect(() => {

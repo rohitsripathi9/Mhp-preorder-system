@@ -13,7 +13,7 @@ import feedbackRouterNew from "./routes/feedbackRouteNew.js";
 
 //app config
 const app = express();
-const port = 4000;
+const port = process.env.PORT || 4000;
 
 //middleware
 app.use(express.json());
@@ -39,16 +39,20 @@ app.use("/api/feedback", feedbackRouter);
 // New feedback routes - these should work even if the other routes have issues
 app.use("/api", feedbackRouterNew);
 
+app.get("/", (req, res) => {
+    res.send("API working");
+});
+
+app.get("/api/health", (req, res) => {
+    res.status(200).json({ status: "ok" });
+});
+
 // Handle 404 routes
 app.use((req, res) => {
     res.status(404).json({
         success: false,
         message: 'Route not found'
     });
-});
-
-app.get("/", (req, res) => {
-    res.send("API working");
 });
 
 app.listen(port, () => {

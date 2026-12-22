@@ -1,0 +1,9 @@
+.git
+.gitignore
+**/node_modules
+clean_push
+frontend
+admin
+*.md
+.env
+backend/.env

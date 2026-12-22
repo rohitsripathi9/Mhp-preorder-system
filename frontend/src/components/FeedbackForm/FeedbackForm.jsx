@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './FeedbackForm.css';
 import { motion } from 'framer-motion';
 import axios from 'axios';
+import { API_URL } from '../../config';
 
 const FeedbackForm = ({ orderId, onFeedbackSubmitted }) => {
   const [rating, setRating] = useState(0);
@@ -10,7 +11,7 @@ const FeedbackForm = ({ orderId, onFeedbackSubmitted }) => {
   const [error, setError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   
-  const url = "http://localhost:4000";
+  const url = API_URL;
   const token = localStorage.getItem('token');
   
   const handleRatingClick = (value) => {
