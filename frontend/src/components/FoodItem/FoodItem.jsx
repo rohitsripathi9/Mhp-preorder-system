@@ -4,13 +4,22 @@ import { assets } from '../../assets/assets'
 import React, { memo, useContext } from 'react';
 import { StoreContext } from '../../context/StoreContext';
 
+const getImageSrc = (image, baseUrl) => {
+  if (!image) return '';
+  const seededMatch = image.match(/^\d+-(food_\d+\.png)$/);
+  if (seededMatch) {
+    return `/images/${seededMatch[1]}`;
+  }
+  return `${baseUrl}/images/${image}`;
+};
+
 const FoodItem = memo(({id,name,price,description,image}) => {
   const {cartItems,addToCart,removeFromCart,url}= useContext(StoreContext);
 
   return (
     <div className='food-item'>
         <div className="food-item-img-container">
-        <img className="food-item-image" src={`${url}/images/${image}`} alt={name} loading="lazy" decoding="async" />
+        <img className="food-item-image" src={getImageSrc(image, url)} alt={name} loading="lazy" decoding="async" />
         {
             !cartItems[id]
               ?<img className='add' onClick={()=>addToCart(id)} src ={assets.add_icon_white} alt=""/>
