@@ -11,7 +11,14 @@ const StoreContextProvider = (props) => {
     // Initialize token from localStorage
     const [token, setToken] = useState(() => localStorage.getItem("token") || "");
 
-    const [food_list, setFoodList] = useState([]);
+    const [food_list, setFoodList] = useState(() => {
+        try {
+            const cached = localStorage.getItem("mhp_food_list_cache");
+            return cached ? JSON.parse(cached) : [];
+        } catch {
+            return [];
+        }
+    });
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -96,6 +103,11 @@ const StoreContextProvider = (props) => {
             const response = await axios.get(url + "/api/food/list");
             if (response.data.success) {
                 setFoodList(response.data.data);
+                try {
+                    localStorage.setItem("mhp_food_list_cache", JSON.stringify(response.data.data));
+                } catch {
+                    // Ignore storage quota errors
+                }
             }
         } catch (error) {
             console.error("Error fetching food list:", error);
@@ -106,12 +118,12 @@ const StoreContextProvider = (props) => {
     }
 
     useEffect(() => {
-        async function loadData() {
-            await fetchFoodList();
-            await loadCartdata();
-        }
-        loadData();
-    }, [token]) // Reload when token changes
+        fetchFoodList();
+    }, [])
+
+    useEffect(() => {
+        loadCartdata();
+    }, [token])
 
     const contextValue = {
         food_list,
