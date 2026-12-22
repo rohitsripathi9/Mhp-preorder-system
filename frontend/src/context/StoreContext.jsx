@@ -3,6 +3,7 @@ export const StoreContext = createContext(null)
 import { useState } from "react";
 import axios from "axios";
 import { API_URL } from "../config";
+import { defaultFoods } from "../data/defaultFoods";
 
 const StoreContextProvider = (props) => {
     const [cartItems, setCartItems] = useState({});
@@ -14,10 +15,14 @@ const StoreContextProvider = (props) => {
     const [food_list, setFoodList] = useState(() => {
         try {
             const cached = localStorage.getItem("mhp_food_list_cache");
-            return cached ? JSON.parse(cached) : [];
+            if (cached) {
+                const parsed = JSON.parse(cached);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            }
         } catch {
-            return [];
+            // Ignore storage errors
         }
+        return defaultFoods;
     });
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);

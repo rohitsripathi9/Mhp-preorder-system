@@ -1,9 +1,8 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import './Header.css';
 import MyComponent from './MyComponent';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
-import FoodModel from '../FoodModel';
+
+const Header3D = lazy(() => import('./Header3D'));
 
 const Header = () => {
   return (
@@ -21,11 +20,9 @@ const Header = () => {
 
       {/* 3D Model Canvas */}
       <div className='header-3d-model'>
-      <Canvas camera={{ position: [3, 12, 3], fov: 50 }}>
-      <ambientLight intensity={1.5} />
-          <FoodModel />
-          <OrbitControls enableZoom={false} />
-        </Canvas>
+        <Suspense fallback={null}>
+          <Header3D />
+        </Suspense>
       </div>
     </div>
   );
